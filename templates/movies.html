@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - Movie Success Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand"><span>🎬</span> MoviePredict AI</a>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/movies">Movies</a></li>
+                <li><a href="/prediction">Predict</a></li>
+                <li><a href="/upload">Upload</a></li>
+                <li><a href="/analytics">Analytics</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/logout" class="btn btn-danger" style="padding: 0.5rem 1rem;">Logout</a></li>
+                <li><div class="theme-toggle" id="theme-toggle"></div></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>🎬 Movie Browser</h1>
+            <p>Explore Hollywood & Bollywood movies with AI-powered analysis</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding-bottom: 4rem;">
+
+        <div class="glass-card hollywood-section" style="margin-bottom: 3rem; overflow: hidden;">
+            <div class="card-header" style="background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2)); border-bottom: 2px solid rgba(59,130,246,0.4);">
+                <div class="section-title">🎥 Hollywood Cinema</div>
+                <div style="display: flex; gap: 1rem;">
+                    <span class="badge badge-info">{{ hollywood|length }} Completed</span>
+                    <span class="badge badge-warning">{{ upcoming_hollywood|length }} Upcoming</span>
+                </div>
+            </div>
+
+            <div style="padding: 2rem;">
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--accent-primary); font-weight: 800; font-size: 1.3rem;">⭐ Top Hollywood Stars</h3>
+                    <div class="actor-grid">
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">👨</div>
+                            <div class="actor-name">Robert Downey Jr</div>
+                            <div class="actor-movies">Avengers, Iron Man</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">👨</div>
+                            <div class="actor-name">Tom Cruise</div>
+                            <div class="actor-movies">Top Gun, Mission Impossible</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">👨</div>
+                            <div class="actor-name">Christian Bale</div>
+                            <div class="actor-movies">Dark Knight, Batman</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">👨</div>
+                            <div class="actor-name">Leonardo DiCaprio</div>
+                            <div class="actor-movies">Inception, Titanic</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--accent-secondary); font-weight: 800; font-size: 1.3rem;">👸 Top Hollywood Heroines</h3>
+                    <div class="actor-grid">
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">👩</div>
+                            <div class="actor-name">Zendaya</div>
+                            <div class="actor-movies">Spider-Man, Dune</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">👩</div>
+                            <div class="actor-name">Scarlett Johansson</div>
+                            <div class="actor-movies">Avengers, Jurassic</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">👩</div>
+                            <div class="actor-name">Zoe Saldana</div>
+                            <div class="actor-movies">Avatar, Guardians</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">👩</div>
+                            <div class="actor-name">Florence Pugh</div>
+                            <div class="actor-movies">Oppenheimer, Black Widow</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1.5rem; color: var(--accent-primary); font-weight: 800; font-size: 1.3rem;">📽️ Completed Blockbusters</h3>
+                <div class="movie-grid">
+                    {% for movie in hollywood %}
+                    <a href="/movie/hollywood/{{ slugify(movie.title) }}" class="movie-card" style="animation-delay: {{ loop.index * 0.1 }}s;">
+                        <div class="movie-poster">{{ movie.poster }}</div>
+                        <div class="movie-info">
+                            <div class="movie-title">{{ movie.title }}</div>
+                            <div class="movie-meta">
+                                <span class="movie-year">{{ movie.year }}</span>
+                                <span class="movie-genre">{{ movie.genre }}</span>
+                            </div>
+                            <div class="star-rating">
+                                {% set stars = (movie.rating / 2)|round(1) %}
+                                {% for i in range(5) %}
+                                    {% if i < stars|int %}<span class="star filled">★</span>
+                                    {% elif i == stars|int and stars % 1 >= 0.5 %}<span class="star half">★</span>
+                                    {% else %}<span class="star">★</span>{% endif %}
+                                {% endfor %}
+                                <span class="rating-value">{{ movie.rating }}</span>
+                            </div>
+                            <div class="movie-revenue">💰 {{ "${:,.0f}".format(movie.revenue) }}</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; font-weight: 600;">
+                                {{ '👨' if movie.cast_gender == 'male' else '👩' }} {{ movie.cast }} | {{ '👨' if movie.heroine_gender == 'male' else '👩' }} {{ movie.heroine }}
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+
+                <h3 style="margin: 2.5rem 0 1.5rem; color: var(--accent-warning); font-weight: 800; font-size: 1.3rem;">🚀 Upcoming Hollywood Films</h3>
+                <div class="movie-grid">
+                    {% for movie in upcoming_hollywood %}
+                    <a href="/movie/hollywood/{{ slugify(movie.title) }}" class="movie-card upcoming" style="animation-delay: {{ loop.index * 0.1 }}s;">
+                        <div class="movie-poster">{{ movie.poster }}</div>
+                        <div class="upcoming-badge">UPCOMING</div>
+                        <div class="movie-info">
+                            <div class="movie-title">{{ movie.title }}</div>
+                            <div class="movie-meta">
+                                <span class="movie-year">{{ movie.year }}</span>
+                                <span class="movie-genre">{{ movie.genre }}</span>
+                            </div>
+                            <div class="hype-meter">
+                                <div class="hype-label">Hype Score</div>
+                                <div class="hype-bar">
+                                    <div class="hype-fill" style="width: {{ movie.hype_score }}%;"></div>
+                                </div>
+                                <div class="hype-value">{{ movie.hype_score }}%</div>
+                            </div>
+                            <div class="movie-release">📅 {{ movie.release_date }}</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; font-weight: 600;">
+                                {{ '👨' if movie.cast_gender == 'male' else '👩' }} {{ movie.cast }} | {{ '👨' if movie.heroine_gender == 'male' else '👩' }} {{ movie.heroine }}
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card bollywood-section" style="overflow: hidden;">
+            <div class="card-header" style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(239,68,68,0.2)); border-bottom: 2px solid rgba(245,158,11,0.4);">
+                <div class="section-title" style="color: var(--accent-warning);">🎭 Bollywood Cinema</div>
+                <div style="display: flex; gap: 1rem;">
+                    <span class="badge badge-info">{{ bollywood|length }} Completed</span>
+                    <span class="badge badge-warning">{{ upcoming_bollywood|length }} Upcoming</span>
+                </div>
+            </div>
+
+            <div style="padding: 2rem;">
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--accent-warning); font-weight: 800; font-size: 1.3rem;">⭐ Top Bollywood Heroes</h3>
+                    <div class="actor-grid">
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">👨</div>
+                            <div class="actor-name">Shah Rukh Khan</div>
+                            <div class="actor-movies">Pathaan, Jawan, King</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">👨</div>
+                            <div class="actor-name">Salman Khan</div>
+                            <div class="actor-movies">Sultan, Bajrangi, Sikandar</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">👨</div>
+                            <div class="actor-name">Ranbir Kapoor</div>
+                            <div class="actor-movies">Animal, Sanju, Dhoom 4</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">👨</div>
+                            <div class="actor-name">Hrithik Roshan</div>
+                            <div class="actor-movies">War, Fighter, War 2</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--accent-secondary); font-weight: 800; font-size: 1.3rem;">👸 Top Bollywood Heroines</h3>
+                    <div class="actor-grid">
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #ec4899, #f59e0b);">👩</div>
+                            <div class="actor-name">Deepika Padukone</div>
+                            <div class="actor-movies">Pathaan, Fighter, Dhoom 4</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #ec4899, #f59e0b);">👩</div>
+                            <div class="actor-name">Nayanthara</div>
+                            <div class="actor-movies">Jawan, Telugu Hits</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #ec4899, #f59e0b);">👩</div>
+                            <div class="actor-name">Rashmika Mandanna</div>
+                            <div class="actor-movies">Animal, Sikandar</div>
+                        </div>
+                        <div class="actor-card">
+                            <div class="actor-avatar" style="background: linear-gradient(135deg, #ec4899, #f59e0b);">👩</div>
+                            <div class="actor-name">Triptii Dimri</div>
+                            <div class="actor-movies">Bhool Bhulaiyaa 3, Animal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1.5rem; color: var(--accent-warning); font-weight: 800; font-size: 1.3rem;">📽️ Completed Bollywood Hits</h3>
+                <div class="movie-grid">
+                    {% for movie in bollywood %}
+                    <a href="/movie/bollywood/{{ slugify(movie.title) }}" class="movie-card" style="animation-delay: {{ loop.index * 0.1 }}s;">
+                        <div class="movie-poster">{{ movie.poster }}</div>
+                        <div class="movie-info">
+                            <div class="movie-title">{{ movie.title }}</div>
+                            <div class="movie-meta">
+                                <span class="movie-year">{{ movie.year }}</span>
+                                <span class="movie-genre">{{ movie.genre }}</span>
+                            </div>
+                            <div class="star-rating">
+                                {% set stars = (movie.rating / 2)|round(1) %}
+                                {% for i in range(5) %}
+                                    {% if i < stars|int %}<span class="star filled">★</span>
+                                    {% elif i == stars|int and stars % 1 >= 0.5 %}<span class="star half">★</span>
+                                    {% else %}<span class="star">★</span>{% endif %}
+                                {% endfor %}
+                                <span class="rating-value">{{ movie.rating }}</span>
+                            </div>
+                            <div class="movie-revenue">💰 {{ "${:,.0f}".format(movie.revenue) }}</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; font-weight: 600;">
+                                {{ '👨' if movie.cast_gender == 'male' else '👩' }} {{ movie.cast }} | {{ '👨' if movie.heroine_gender == 'male' else '👩' }} {{ movie.heroine }}
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+
+                <h3 style="margin: 2.5rem 0 1.5rem; color: var(--accent-danger); font-weight: 800; font-size: 1.3rem;">🚀 Upcoming Bollywood Films</h3>
+                <div class="movie-grid">
+                    {% for movie in upcoming_bollywood %}
+                    <a href="/movie/bollywood/{{ slugify(movie.title) }}" class="movie-card upcoming" style="animation-delay: {{ loop.index * 0.1 }}s;">
+                        <div class="movie-poster">{{ movie.poster }}</div>
+                        <div class="upcoming-badge">UPCOMING</div>
+                        <div class="movie-info">
+                            <div class="movie-title">{{ movie.title }}</div>
+                            <div class="movie-meta">
+                                <span class="movie-year">{{ movie.year }}</span>
+                                <span class="movie-genre">{{ movie.genre }}</span>
+                            </div>
+                            <div class="hype-meter">
+                                <div class="hype-label">Hype Score</div>
+                                <div class="hype-bar">
+                                    <div class="hype-fill" style="width: {{ movie.hype_score }}%;"></div>
+                                </div>
+                                <div class="hype-value">{{ movie.hype_score }}%</div>
+                            </div>
+                            <div class="movie-release">📅 {{ movie.release_date }}</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; font-weight: 600;">
+                                {{ '👨' if movie.cast_gender == 'male' else '👩' }} {{ movie.cast }} | {{ '👨' if movie.heroine_gender == 'male' else '👩' }} {{ movie.heroine }}
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="predictor-section" style="margin-top: 3rem;">
+            <h3 style="color: var(--accent-success); font-weight: 800; font-size: 1.5rem; margin-bottom: 1rem;">🔮 AI Upcoming Movie Predictor</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-weight: 600;">Our AI analyzes hype scores, cast power, and seasonal trends to predict box office success</p>
+
+            <div class="grid-2">
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div class="card-title" style="margin-bottom: 1rem; color: var(--accent-primary);">🎥 Hollywood Predictions</div>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 2px solid var(--border-glass);">
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-primary);">Superman</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">David Corenswet | July 2025</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-success);">95%</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">Success</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 2px solid var(--border-glass);">
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-primary);">Mission: Impossible 8</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Tom Cruise | May 2025</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-success);">92%</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">Success</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 2px solid var(--border-glass);">
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-primary);">Avatar: Fire and Ash</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Sam Worthington | Dec 2025</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-success);">90%</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">Success</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div class="card-title" style="margin-bottom: 1rem; color: var(--accent-warning);">🎭 Bollywood Predictions</div>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 2px solid var(--border-glass);">
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-primary);">King</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Shah Rukh Khan | June 2025</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-success);">92%</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">Success</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 2px solid var(--border-glass);">
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-primary);">Dhoom 4</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Ranbir Kapoor | Dec 2025</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-success);">90%</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">Success</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-sm); border: 2px solid var(--border-glass);">
+                            <div>
+                                <div style="font-weight: 700; color: var(--text-primary);">Sikandar</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Salman Khan | March 2025</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent-success);">85%</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">Success</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

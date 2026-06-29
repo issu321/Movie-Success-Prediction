@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Movie Success Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand"><span>🎬</span> MoviePredict AI</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register">Register</a></li>
+                <li><div class="theme-toggle" id="theme-toggle"></div></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>📧 Contact</h1>
+            <p>Get in touch with the development team</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding-bottom: 4rem; max-width: 600px;">
+        <div class="glass-card" style="padding: 2.5rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+                <h2 style="margin-bottom: 0.5rem; color: var(--text-primary);">Send a Message</h2>
+                <p style="color: var(--text-secondary); font-weight: 600;">We would love to hear from you</p>
+            </div>
+
+            <form id="contact-form">
+                <div class="form-group">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-input" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-input" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Subject</label>
+                    <input type="text" name="subject" class="form-input" placeholder="Message subject" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea name="message" class="form-input" rows="5" placeholder="Your message..." required style="resize: vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1rem;">
+                    Send Message
+                </button>
+            </form>
+
+            <div id="contact-result" style="margin-top: 1rem;"></div>
+        </div>
+
+        <div class="glass-card" style="padding: 2rem; margin-top: 2rem; text-align: center;">
+            <div style="margin-bottom: 1rem;">
+                <div style="font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">GitHub Repository</div>
+                <a href="https://github.com/issu321/Analysis-of-Algorithms" target="_blank" style="color: var(--accent-primary); text-decoration: none; word-break: break-all; font-weight: 700;">
+                    github.com/issu321/Analysis-of-Algorithms
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.disabled = true;
+            btn.innerHTML = 'Sending...';
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(Object.fromEntries(new FormData(this)))
+                });
+                const data = await response.json();
+                document.getElementById('contact-result').innerHTML = 
+                    `<div class="alert alert-${data.success ? 'success' : 'error'}">${data.message}</div>`;
+                if (data.success) this.reset();
+            } catch (err) {
+                showAlert('Failed to send message', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Send Message';
+            }
+        });
+    </script>
+</body>
+</html>

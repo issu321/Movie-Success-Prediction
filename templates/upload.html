@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Dataset - Movie Success Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand"><span>🎬</span> MoviePredict AI</a>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/movies">Movies</a></li>
+                <li><a href="/prediction">Predict</a></li>
+                <li><a href="/upload">Upload</a></li>
+                <li><a href="/analytics">Analytics</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/logout" class="btn btn-danger" style="padding: 0.5rem 1rem;">Logout</a></li>
+                <li><div class="theme-toggle" id="theme-toggle"></div></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>📤 Upload Dataset</h1>
+            <p>Upload CSV files to train custom ML models and generate analytics</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding-bottom: 4rem; max-width: 800px;">
+        <div class="glass-card" style="padding: 2rem;">
+            <div id="upload-zone" class="upload-zone">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+                <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Drop CSV files here</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem; font-weight: 600;">or click to browse</p>
+                <input type="file" id="file-input" accept=".csv" style="display: none;" multiple>
+                <div class="btn btn-secondary">Select Files</div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <div id="upload-status" style="text-align: center; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 600;"></div>
+                <div class="progress-bar">
+                    <div id="upload-progress" class="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding: 2rem; margin-top: 2rem;">
+            <div class="card-title" style="margin-bottom: 1rem;">📋 Required Columns</div>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-weight: 600;">For best results, include these columns in your CSV:</p>
+            <div class="grid-2" style="gap: 0.75rem;">
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 0.9rem; border: 2px solid var(--border-glass); font-weight: 600;">
+                    <strong style="color: var(--accent-primary);">budget</strong> - Production budget (numeric)
+                </div>
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 0.9rem; border: 2px solid var(--border-glass); font-weight: 600;">
+                    <strong style="color: var(--accent-primary);">revenue</strong> - Box office revenue (numeric)
+                </div>
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 0.9rem; border: 2px solid var(--border-glass); font-weight: 600;">
+                    <strong style="color: var(--accent-primary);">genre</strong> - Movie genre (text)
+                </div>
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 0.9rem; border: 2px solid var(--border-glass); font-weight: 600;">
+                    <strong style="color: var(--accent-primary);">runtime</strong> - Duration in minutes (numeric)
+                </div>
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 0.9rem; border: 2px solid var(--border-glass); font-weight: 600;">
+                    <strong style="color: var(--accent-primary);">rating / vote_average</strong> - Audience rating (numeric)
+                </div>
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 0.9rem; border: 2px solid var(--border-glass); font-weight: 600;">
+                    <strong style="color: var(--accent-primary);">release_date</strong> - Release date (date)
+                </div>
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 0.9rem; border: 2px solid var(--border-glass); font-weight: 600;">
+                    <strong style="color: var(--accent-primary);">popularity</strong> - Popularity score (numeric)
+                </div>
+                <div style="padding: 0.75rem; background: var(--bg-secondary); border-radius: var(--radius-sm); font-size: 0.9rem; border: 2px solid var(--border-glass); font-weight: 600;">
+                    <strong style="color: var(--accent-primary);">vote_count</strong> - Number of votes (numeric)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

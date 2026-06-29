@@ -1,0 +1,54 @@
+{
+  "history": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "action": "register",
+      "details": "New user registered",
+      "timestamp": "2026-06-11T12:43:06.039407"
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "action": "login",
+      "details": "User logged in",
+      "timestamp": "2026-06-11T12:43:13.958099"
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "action": "upload",
+      "details": "Uploaded dataset: movies_dataset.csv (2000 rows, 18 columns)",
+      "timestamp": "2026-06-11T12:43:21.004078"
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "action": "prediction",
+      "details": "Predicted movie: pathaan",
+      "timestamp": "2026-06-11T12:44:19.919222"
+    },
+    {
+      "id": 5,
+      "user_id": 2,
+      "action": "register",
+      "details": "New user registered",
+      "timestamp": "2026-06-29T02:22:19.193469"
+    },
+    {
+      "id": 6,
+      "user_id": 2,
+      "action": "login",
+      "details": "User logged in",
+      "timestamp": "2026-06-29T02:22:24.077097"
+    },
+    {
+      "id": 7,
+      "user_id": 2,
+      "action": "upload",
+      "details": "Uploaded dataset: 20260611_124320_movies_dataset.csv (2000 rows, 18 columns)",
+      "timestamp": "2026-06-29T02:22:55.939283"
+    }
+  ],
+  "next_id": 8
+}

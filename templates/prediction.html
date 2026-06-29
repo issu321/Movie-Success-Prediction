@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Movie Success - Movie Success Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand"><span>🎬</span> MoviePredict AI</a>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/movies">Movies</a></li>
+                <li><a href="/prediction">Predict</a></li>
+                <li><a href="/upload">Upload</a></li>
+                <li><a href="/analytics">Analytics</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/logout" class="btn btn-danger" style="padding: 0.5rem 1rem;">Logout</a></li>
+                <li><div class="theme-toggle" id="theme-toggle"></div></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>🎯 Movie Success Predictor</h1>
+            <p>Enter movie details and let our AI predict box office performance</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding-bottom: 4rem;">
+        <div class="grid-2">
+            <div class="glass-card" style="padding: 2rem;">
+                <div class="card-title" style="margin-bottom: 1.5rem;">🎬 Movie Details</div>
+
+                <form id="prediction-form">
+                    <div class="form-group">
+                        <label class="form-label">Movie Name</label>
+                        <input type="text" name="movie_name" class="form-input" placeholder="Enter movie title">
+                    </div>
+
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Budget (USD)</label>
+                            <input type="number" name="budget" class="form-input" placeholder="e.g. 50000000" required min="0" step="1000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Runtime (minutes)</label>
+                            <input type="number" name="runtime" class="form-input" placeholder="e.g. 120" required min="1" max="300">
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Genre</label>
+                            <select name="genre" class="form-input" required>
+                                {% for g in genres %}
+                                <option value="{{ g }}">{{ g }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Release Month</label>
+                            <input type="number" name="release_month" class="form-input" placeholder="1-12" required min="1" max="12">
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Release Season</label>
+                            <select name="release_season" class="form-input" required>
+                                {% for s in seasons %}
+                                <option value="{{ s }}">{{ s }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Language</label>
+                            <select name="language" class="form-input">
+                                {% for l in languages %}
+                                <option value="{{ l }}">{{ l }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Cast Popularity (1-10)</label>
+                            <input type="number" name="cast_popularity" class="form-input" placeholder="5" min="1" max="10" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Director Popularity (1-10)</label>
+                            <input type="number" name="director_popularity" class="form-input" placeholder="5" min="1" max="10" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="form-group">
+                            <label class="form-label">Vote Count (expected)</label>
+                            <input type="number" name="vote_count" class="form-input" placeholder="1000" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Popularity Score (0-100)</label>
+                            <input type="number" name="popularity_score" class="form-input" placeholder="50" min="0" max="100" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Production Company</label>
+                        <input type="text" name="production_company" class="form-input" placeholder="e.g. Warner Bros">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1rem; margin-top: 1rem;">
+                        🔮 Predict Success
+                    </button>
+                </form>
+            </div>
+
+            <div>
+                <div class="glass-card" style="padding: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="card-title">🤖 Model Status</div>
+                    <div style="margin-top: 1rem;">
+                        {% if model_status.trained %}
+                            <div class="badge badge-success" style="margin-bottom: 0.5rem;">Model Ready</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600;">
+                                Best Model: {{ model_status.best_model }}<br>
+                                Accuracy: {{ model_status.accuracy }}%
+                            </div>
+                        {% else %}
+                            <div class="badge badge-warning">Sample Model Active</div>
+                            <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem; font-weight: 600;">
+                                Using pre-trained sample model. Upload your dataset for custom training.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div class="card-title">💡 Tips</div>
+                    <div style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; font-weight: 600;">
+                        <div style="margin-bottom: 0.5rem;">• Higher budgets generally correlate with higher revenue potential</div>
+                        <div style="margin-bottom: 0.5rem;">• Summer and Winter releases typically perform better</div>
+                        <div style="margin-bottom: 0.5rem;">• Action and Adventure genres have broader commercial appeal</div>
+                        <div style="margin-bottom: 0.5rem;">• Star cast and director popularity significantly impact success</div>
+                        <div>• Runtime between 90-150 minutes is optimal for most genres</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="prediction-result"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

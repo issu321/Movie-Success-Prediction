@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Movie Success Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand"><span>🎬</span> MoviePredict AI</a>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/movies">Movies</a></li>
+                <li><a href="/prediction">Predict</a></li>
+                <li><a href="/upload">Upload</a></li>
+                <li><a href="/analytics">Analytics</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/logout" class="btn btn-danger" style="padding: 0.5rem 1rem;">Logout</a></li>
+                <li><div class="theme-toggle" id="theme-toggle"></div></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>📊 Analytics Center</h1>
+            <p>Exploratory Data Analysis and AI Insights</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding-bottom: 4rem;">
+        <div id="analytics-container"></div>
+
+        <div style="margin-top: 2rem;">
+            <div class="card-title" style="margin-bottom: 1rem; color: var(--text-primary);">🤖 Model Comparison</div>
+            <div id="model-comparison-container"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAnalytics();
+            loadModelComparison();
+        });
+    </script>
+</body>
+</html>

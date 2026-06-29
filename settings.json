@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "theme": "dark",
+    "default_model": "auto",
+    "max_upload_size": 50,
+    "session_timeout": 3600
+  }
+}

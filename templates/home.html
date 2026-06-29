@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Success Prediction - AI Analytics Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span>🎬</span> MoviePredict AI
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pipeline">Pipeline</a></li>
+                <li><a href="#tech-stack">Tech Stack</a></li>
+                <li><a href="/movies">Movies</a></li>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register" class="btn btn-primary">Get Started</a></li>
+                <li><div class="theme-toggle" id="theme-toggle"></div></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="gradient-text">Predict Movie Success<br>with AI Precision</h1>
+            <p>Harness the power of machine learning to forecast box office performance, analyze trends, and make data-driven decisions for your next blockbuster.</p>
+            <div class="hero-buttons">
+                <a href="/register" class="btn btn-primary">Start Predicting</a>
+                <a href="#features" class="btn btn-secondary">Explore Features</a>
+            </div>
+            <div class="grid-4" style="margin-top: 4rem;">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">{{ stats.total_users|default(0) }}</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">🔮</div>
+                    <div class="stat-value">{{ stats.total_predictions|default(0) }}</div>
+                    <div class="stat-label">Predictions Made</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-value">{{ stats.total_datasets|default(0) }}</div>
+                    <div class="stat-label">Datasets Analyzed</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">📑</div>
+                    <div class="stat-value">{{ stats.total_reports|default(0) }}</div>
+                    <div class="stat-label">Reports Generated</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;">Powerful Features</h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto; font-weight: 600;">Everything you need to analyze, predict, and optimize movie performance</p>
+            </div>
+            <div class="grid-3">
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">🎬</div>
+                    <div class="feature-title">Movie Browser</div>
+                    <div class="feature-desc">Explore Hollywood & Bollywood movies with completed and upcoming releases, AI analysis, and star ratings</div>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-title">AI Prediction Engine</div>
+                    <div class="feature-desc">Train multiple ML models including XGBoost, LightGBM, and CatBoost to predict movie success with high accuracy</div>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Advanced Analytics</div>
+                    <div class="feature-desc">Comprehensive EDA with correlation analysis, distribution metrics, and genre performance insights</div>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-title">Interactive Visualizations</div>
+                    <div class="feature-desc">Beautiful charts and dashboards powered by Plotly and Chart.js for real-time data exploration</div>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <div class="feature-title">Upcoming Movie Analyzer</div>
+                    <div class="feature-desc">Input movie details manually and get instant success predictions with revenue estimates</div>
+                </div>
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">📑</div>
+                    <div class="feature-title">Report Generation</div>
+                    <div class="feature-desc">Generate downloadable HTML, JSON, and TXT reports with complete analytics and insights</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pipeline" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;">AI Pipeline</h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; font-weight: 600;">How our prediction engine works</p>
+            </div>
+            <div class="glass-card" style="max-width: 800px; margin: 0 auto; padding: 2rem;">
+                <div class="pipeline-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Data Collection</h3>
+                        <p style="color: var(--text-secondary); font-weight: 600;">Upload CSV datasets or use our built-in movie database with thousands of records</p>
+                    </div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Preprocessing</h3>
+                        <p style="color: var(--text-secondary); font-weight: 600;">Automatic missing value handling, outlier detection, feature engineering, and encoding</p>
+                    </div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Exploratory Analysis</h3>
+                        <p style="color: var(--text-secondary); font-weight: 600;">Comprehensive EDA with correlation matrices, distribution analysis, and trend detection</p>
+                    </div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Model Training</h3>
+                        <p style="color: var(--text-secondary); font-weight: 600;">Train and compare Logistic Regression, Random Forest, XGBoost, LightGBM, and CatBoost</p>
+                    </div>
+                </div>
+                <div class="pipeline-step">
+                    <div class="step-number">5</div>
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem; color: var(--text-primary);">Prediction & Insights</h3>
+                        <p style="color: var(--text-secondary); font-weight: 600;">Generate success probabilities, revenue estimates, and AI-driven recommendations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech-stack" class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;">Technology Stack</h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; font-weight: 600;">Built with cutting-edge technologies</p>
+            </div>
+            <div class="grid-4">
+                <div class="tech-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🐍</div>
+                    <div style="font-weight: 700;">Python 3.11+</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 600;">Backend Core</div>
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌶️</div>
+                    <div style="font-weight: 700;">Flask</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 600;">Web Framework</div>
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧠</div>
+                    <div style="font-weight: 700;">Scikit-learn</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 600;">ML Core</div>
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+                    <div style="font-weight: 700;">XGBoost</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 600;">Gradient Boosting</div>
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌿</div>
+                    <div style="font-weight: 700;">LightGBM</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 600;">Fast Training</div>
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🐱</div>
+                    <div style="font-weight: 700;">CatBoost</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 600;">Categorical Data</div>
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                    <div style="font-weight: 700;">Plotly</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 600;">Interactive Charts</div>
+                </div>
+                <div class="tech-item">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📈</div>
+                    <div style="font-weight: 700;">Chart.js</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); font-weight: 600;">Visualizations</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="text-align: center;">
+        <div class="container">
+            <div class="glass-card" style="padding: 4rem 2rem; max-width: 800px; margin: 0 auto;">
+                <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Predict?</h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem; font-weight: 600;">Join thousands of data scientists and movie analysts using our AI platform</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="/register" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">Create Free Account</a>
+                    <a href="/login" class="btn btn-secondary" style="font-size: 1.1rem; padding: 1rem 2rem;">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="font-weight: 700;">Movie Success Prediction AI Platform | Built with Flask & Machine Learning</p>
+            <p style="margin-top: 0.5rem; font-size: 0.85rem; font-weight: 600;">
+                <a href="{{ github_url }}" style="color: var(--accent-primary); text-decoration: none;">GitHub</a> | 
+                <a href="{{ repo_url }}" style="color: var(--accent-primary); text-decoration: none;">Repository</a>
+            </p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.8; font-weight: 600;">v{{ app_version }} | {{ current_year }}</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "hoor",
+      "email": "hoor@gmail.com",
+      "password": "8765545001c58b7c5958115e2884e193bdf444c7ee53762833dae5d98e6644c78f079b4bd639bafa2962fcbb7847c5fd",
+      "created_at": "2026-06-11T12:43:06.039066",
+      "role": "user",
+      "settings": {
+        "theme": "dark"
+      }
+    },
+    {
+      "id": 2,
+      "username": "issu321",
+      "email": "issu321@gmail.com",
+      "password": "399e94574c87ea7673ffc7a6e30a2bda16ee23b04e35b10267fa17a0d20594c499c305650d43f23afbfc7e0619f20db9",
+      "created_at": "2026-06-29T02:22:19.191669",
+      "role": "user",
+      "settings": {
+        "theme": "dark"
+      }
+    }
+  ],
+  "next_id": 3
+}
