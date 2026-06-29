@@ -3,7 +3,8 @@
 A complete production-ready Flask AI web application for predicting movie success using advanced machine learning algorithms.
 
 **GitHub:** https://github.com/issu321  
-**Repository:** https://github.com/issu321/Analysis-of-Algorithms
+**Repository:** https://github.com/issu321/Movie-Success-Prediction
+**Portfolio** https://issu321.github.io/issu321
 
 ---
 
